@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD Nasabah - DigiBank Media</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/animation.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</head>
+<body class="app-page" data-page="admin-nasabah">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="admin-dashboard.html"><span class="brand-mark"><i data-lucide="shield" class="icon"></i></span><span><strong>DigiBank Admin</strong><span>Control Center</span></span></a>
+      <nav class="side-nav">
+        <a class="nav-link" data-admin-nav="admin-dashboard" href="admin-dashboard.html"><i data-lucide="layout-dashboard" class="icon"></i>Dashboard</a>
+        <a class="nav-link" data-admin-nav="admin-nasabah" href="admin-nasabah.html"><i data-lucide="users" class="icon"></i>Nasabah</a>
+        <a class="nav-link" data-admin-nav="admin-rekening" href="admin-rekening.html"><i data-lucide="wallet-cards" class="icon"></i>Rekening</a>
+        <a class="nav-link" data-admin-nav="admin-bank" href="admin-bank.html"><i data-lucide="landmark" class="icon"></i>Bank Tujuan</a>
+        <a class="nav-link" data-admin-nav="admin-transaksi" href="admin-transaksi.html"><i data-lucide="receipt-text" class="icon"></i>Transaksi</a>
+        <a class="nav-link" data-admin-nav="admin-promo" href="admin-promo.html"><i data-lucide="megaphone" class="icon"></i>Promo</a>
+      </nav>
+      <div class="sidebar-footer"><button class="btn btn-outline" type="button" data-logout><i data-lucide="log-out" class="icon"></i>Logout</button></div>
+    </aside>
+    <main class="content">
+      <div class="content-inner stack">
+        <header class="topbar">
+          <div><h1 class="page-title">CRUD Data Nasabah</h1><p>Tambah, lihat, edit, hapus, dan cari nasabah dari LocalStorage.</p></div>
+          <button class="btn btn-primary" id="openNasabahModal" type="button"><i data-lucide="user-plus" class="icon"></i>Tambah Nasabah</button>
+        </header>
+        <section class="panel pad">
+          <div class="filter-bar">
+            <div><h2>Daftar Nasabah</h2><p class="muted">Data key: digibank_users.</p></div>
+            <input class="form-control" id="nasabahSearch" type="search" placeholder="Cari nama atau username">
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>ID</th><th>Nasabah</th><th>Username</th><th>Rekening</th><th>Status</th><th>Dibuat</th><th>Aksi</th></tr></thead>
+              <tbody id="nasabahTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="nasabahModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header"><h2 id="nasabahModalTitle">Tambah Nasabah</h2><button class="btn btn-icon btn-outline" type="button" data-modal-close><i data-lucide="x" class="icon"></i></button></div>
+      <form class="form-grid" id="nasabahForm">
+        <input id="nasabahOriginalUsername" type="hidden">
+        <div class="form-row"><label for="nasabahFullName">Nama Lengkap</label><input class="form-control" id="nasabahFullName" type="text"></div>
+        <div class="form-row"><label for="nasabahEmail">Email</label><input class="form-control" id="nasabahEmail" type="email"></div>
+        <div class="form-row"><label for="nasabahUsername">Username</label><input class="form-control" id="nasabahUsername" type="text"></div>
+        <div class="form-row"><label for="nasabahPassword">Password</label><input class="form-control" id="nasabahPassword" type="password" minlength="8"></div>
+        <div class="form-row"><label for="nasabahAccountNumber">Nomor Rekening</label><input class="form-control" id="nasabahAccountNumber" type="text"></div>
+        <div class="form-row"><label for="nasabahStatus">Status Akun</label><select class="form-control" id="nasabahStatus"><option>Aktif</option><option>Nonaktif</option></select></div>
+        <button class="btn btn-primary wide" type="submit"><i data-lucide="save" class="icon"></i>Simpan Nasabah</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

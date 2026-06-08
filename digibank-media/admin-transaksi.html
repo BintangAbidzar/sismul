@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD Transaksi - DigiBank Media</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/animation.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</head>
+<body class="app-page" data-page="admin-transaksi">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="admin-dashboard.html"><span class="brand-mark"><i data-lucide="shield" class="icon"></i></span><span><strong>DigiBank Admin</strong><span>Control Center</span></span></a>
+      <nav class="side-nav">
+        <a class="nav-link" data-admin-nav="admin-dashboard" href="admin-dashboard.html"><i data-lucide="layout-dashboard" class="icon"></i>Dashboard</a>
+        <a class="nav-link" data-admin-nav="admin-nasabah" href="admin-nasabah.html"><i data-lucide="users" class="icon"></i>Nasabah</a>
+        <a class="nav-link" data-admin-nav="admin-rekening" href="admin-rekening.html"><i data-lucide="wallet-cards" class="icon"></i>Rekening</a>
+        <a class="nav-link" data-admin-nav="admin-bank" href="admin-bank.html"><i data-lucide="landmark" class="icon"></i>Bank Tujuan</a>
+        <a class="nav-link" data-admin-nav="admin-transaksi" href="admin-transaksi.html"><i data-lucide="receipt-text" class="icon"></i>Transaksi</a>
+        <a class="nav-link" data-admin-nav="admin-promo" href="admin-promo.html"><i data-lucide="megaphone" class="icon"></i>Promo</a>
+      </nav>
+      <div class="sidebar-footer"><button class="btn btn-outline" type="button" data-logout><i data-lucide="log-out" class="icon"></i>Logout</button></div>
+    </aside>
+    <main class="content">
+      <div class="content-inner stack">
+        <header class="topbar">
+          <div><h1 class="page-title">CRUD Data Transaksi</h1><p>Lihat semua transaksi user, tambah manual, edit status, hapus, filter, dan cetak laporan.</p></div>
+          <div class="top-actions">
+            <button class="btn btn-outline" id="printReport" type="button"><i data-lucide="printer" class="icon"></i>Cetak Laporan</button>
+            <button class="btn btn-primary" id="openTransaksiModal" type="button"><i data-lucide="plus" class="icon"></i>Tambah Transaksi</button>
+          </div>
+        </header>
+        <section class="stats-grid">
+          <article class="stat-card"><span>Total Transaksi</span><strong id="reportTotalCount">0</strong></article>
+          <article class="stat-card"><span>Total Transfer Keluar</span><strong id="reportTotalOut">0</strong></article>
+          <article class="stat-card"><span>Total Transfer Masuk</span><strong id="reportTotalIn">0</strong></article>
+          <article class="stat-card"><span>Total Nominal</span><strong id="reportTotalAmount">Rp 0</strong></article>
+        </section>
+        <section class="panel pad no-print">
+          <div class="filter-bar">
+            <select class="form-control" id="statusFilter"><option value="all">Semua Status</option><option>Berhasil</option><option>Pending</option><option>Gagal</option></select>
+            <select class="form-control" id="typeFilter"><option value="all">Semua Jenis</option><option value="out">Transfer Keluar</option><option value="in">Transfer Masuk</option><option value="topup">Top Up</option><option value="adjustment">Admin Adjustment</option></select>
+            <input class="form-control" id="transactionSearch" type="search" placeholder="Cari penerima atau pengirim">
+          </div>
+        </section>
+        <section class="panel pad">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>ID</th><th>Waktu</th><th>Jenis</th><th>Pihak</th><th>Bank</th><th>Rekening</th><th>Nominal</th><th>Status</th><th>Catatan</th><th class="no-print">Aksi</th></tr></thead>
+              <tbody id="transaksiTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="transaksiModal">
+    <div class="modal-card">
+      <div class="modal-header"><h2 id="transaksiModalTitle">Tambah Transaksi Manual</h2><button class="btn btn-icon btn-outline" type="button" data-modal-close><i data-lucide="x" class="icon"></i></button></div>
+      <form class="form-grid" id="transaksiForm">
+        <input id="transaksiId" type="hidden">
+        <div class="form-row"><label for="transaksiDate">Tanggal dan Waktu</label><input class="form-control" id="transaksiDate" type="datetime-local"></div>
+        <div class="form-row"><label for="transaksiType">Jenis Transaksi</label><select class="form-control" id="transaksiType"><option value="out">Transfer Keluar</option><option value="in">Transfer Masuk</option><option value="topup">Top Up</option><option value="adjustment">Admin Adjustment</option></select></div>
+        <div class="form-row"><label for="transaksiOwner">Owner User</label><select class="form-control" id="transaksiOwner"></select></div>
+        <div class="form-row"><label for="transaksiSender">Nama Pengirim</label><input class="form-control" id="transaksiSender" type="text"></div>
+        <div class="form-row"><label for="transaksiReceiver">Nama Penerima</label><input class="form-control" id="transaksiReceiver" type="text"></div>
+        <div class="form-row"><label for="transaksiBank">Bank Tujuan</label><input class="form-control" id="transaksiBank" type="text"></div>
+        <div class="form-row"><label for="transaksiAccount">Nomor Rekening Tujuan</label><input class="form-control" id="transaksiAccount" type="text"></div>
+        <div class="form-row"><label for="transaksiAmount">Nominal</label><input class="form-control" id="transaksiAmount" type="number" min="1"></div>
+        <div class="form-row"><label for="transaksiStatus">Status</label><select class="form-control" id="transaksiStatus"><option>Berhasil</option><option>Pending</option><option>Gagal</option></select></div>
+        <div class="form-row wide"><label for="transaksiNote">Catatan</label><textarea class="form-control" id="transaksiNote"></textarea></div>
+        <button class="btn btn-primary wide" type="submit"><i data-lucide="save" class="icon"></i>Simpan Transaksi</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

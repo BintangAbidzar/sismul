@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD Rekening - DigiBank Media</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/animation.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</head>
+<body class="app-page" data-page="admin-rekening">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="admin-dashboard.html"><span class="brand-mark"><i data-lucide="shield" class="icon"></i></span><span><strong>DigiBank Admin</strong><span>Control Center</span></span></a>
+      <nav class="side-nav">
+        <a class="nav-link" data-admin-nav="admin-dashboard" href="admin-dashboard.html"><i data-lucide="layout-dashboard" class="icon"></i>Dashboard</a>
+        <a class="nav-link" data-admin-nav="admin-nasabah" href="admin-nasabah.html"><i data-lucide="users" class="icon"></i>Nasabah</a>
+        <a class="nav-link" data-admin-nav="admin-rekening" href="admin-rekening.html"><i data-lucide="wallet-cards" class="icon"></i>Rekening</a>
+        <a class="nav-link" data-admin-nav="admin-bank" href="admin-bank.html"><i data-lucide="landmark" class="icon"></i>Bank Tujuan</a>
+        <a class="nav-link" data-admin-nav="admin-transaksi" href="admin-transaksi.html"><i data-lucide="receipt-text" class="icon"></i>Transaksi</a>
+        <a class="nav-link" data-admin-nav="admin-promo" href="admin-promo.html"><i data-lucide="megaphone" class="icon"></i>Promo</a>
+      </nav>
+      <div class="sidebar-footer"><button class="btn btn-outline" type="button" data-logout><i data-lucide="log-out" class="icon"></i>Logout</button></div>
+    </aside>
+    <main class="content">
+      <div class="content-inner stack">
+        <header class="topbar">
+          <div><h1 class="page-title">CRUD Data Rekening</h1><p>Kelola nomor rekening, jenis rekening, saldo, dan status rekening.</p></div>
+          <button class="btn btn-primary" id="openRekeningModal" type="button"><i data-lucide="plus" class="icon"></i>Tambah Rekening</button>
+        </header>
+        <section class="stats-grid">
+          <article class="stat-card"><span>Total Rekening</span><strong id="rekeningCount">0</strong></article>
+          <article class="stat-card"><span>Total Saldo Semua Rekening</span><strong id="rekeningBalanceTotal">Rp 0</strong></article>
+        </section>
+        <section class="panel pad">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>ID</th><th>Nomor</th><th>Pemilik</th><th>Jenis</th><th>Saldo</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="rekeningTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="rekeningModal">
+    <div class="modal-card">
+      <div class="modal-header"><h2 id="rekeningModalTitle">Tambah Rekening</h2><button class="btn btn-icon btn-outline" type="button" data-modal-close><i data-lucide="x" class="icon"></i></button></div>
+      <form class="form-grid" id="rekeningForm">
+        <input id="rekeningId" type="hidden">
+        <div class="form-row"><label for="rekeningNumber">Nomor Rekening</label><input class="form-control" id="rekeningNumber" type="text"></div>
+        <div class="form-row"><label for="rekeningOwnerUsername">User Pemilik</label><select class="form-control" id="rekeningOwnerUsername"></select></div>
+        <div class="form-row"><label for="rekeningOwnerName">Nama Pemilik</label><input class="form-control" id="rekeningOwnerName" type="text"></div>
+        <div class="form-row"><label for="rekeningType">Jenis Rekening</label><select class="form-control" id="rekeningType"><option>Tabungan</option><option>Giro</option><option>Digital</option></select></div>
+        <div class="form-row"><label for="rekeningBalance">Saldo</label><input class="form-control" id="rekeningBalance" type="number" min="0"></div>
+        <div class="form-row"><label for="rekeningStatus">Status Rekening</label><select class="form-control" id="rekeningStatus"><option>Aktif</option><option>Diblokir</option></select></div>
+        <button class="btn btn-primary wide" type="submit"><i data-lucide="save" class="icon"></i>Simpan Rekening</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

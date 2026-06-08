@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transfer - DigiBank Media</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/animation.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body class="app-page" data-page="transfer">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html" aria-label="DigiBank Media">
+        <span class="brand-mark"><i data-lucide="landmark" class="icon"></i></span>
+        <span>
+          <strong>DigiBank Media</strong>
+          <span>Multimedia Fintech</span>
+        </span>
+      </a>
+      <nav class="side-nav" aria-label="Navigasi aplikasi">
+        <a class="nav-link" data-nav="dashboard" href="dashboard.html"><i data-lucide="layout-dashboard" class="icon"></i>Dashboard</a>
+        <a class="nav-link" data-nav="saldo" href="saldo.html"><i data-lucide="wallet" class="icon"></i>Saldo</a>
+        <a class="nav-link" data-nav="transfer" href="transfer.html"><i data-lucide="send" class="icon"></i>Transfer</a>
+        <a class="nav-link" data-nav="aktivitas" href="aktivitas.html"><i data-lucide="history" class="icon"></i>Activity</a>
+        <a class="nav-link" data-nav="profil" href="profil.html"><i data-lucide="user" class="icon"></i>Profile</a>
+        <a class="nav-link" data-nav="teknologi-media" href="teknologi-media.html"><i data-lucide="microscope" class="icon"></i>Technology</a>
+        <a class="nav-link" data-nav="guidebook" href="guidebook.html"><i data-lucide="book-open" class="icon"></i>Guidebook</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-outline" type="button" data-logout>
+          <i data-lucide="log-out" class="icon"></i>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="content-inner stack">
+        <header class="topbar">
+          <div>
+            <h1 class="page-title">Transfer Digital</h1>
+            <p>Kirim dana dengan validasi, OTP simulasi, animasi sinyal, dan bukti transaksi.</p>
+          </div>
+          <div class="top-actions">
+            <a class="profile-chip" href="profil.html">
+              <span class="avatar" data-avatar></span>
+              <span data-user-username>demo</span>
+            </a>
+          </div>
+        </header>
+
+        <section class="two-col">
+          <article class="panel pad">
+            <div class="section-title">
+              <h2>Form Transfer</h2>
+              <span class="badge"><i data-lucide="shield-check" class="icon"></i> OTP Required</span>
+            </div>
+
+            <form class="form-stack" id="transferForm" novalidate>
+              <div class="form-row">
+                <label for="bankTujuan">Bank Tujuan</label>
+                <select class="form-control" id="bankTujuan">
+                  <option value="">Pilih bank</option>
+                  <option value="DigiBank Media">DigiBank Media</option>
+                  <option value="Bank Nusantara">Bank Nusantara</option>
+                  <option value="Bank Multimedia">Bank Multimedia</option>
+                  <option value="Bank Kampus">Bank Kampus</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="rekeningTujuan">Nomor Rekening Tujuan</label>
+                <input class="form-control" id="rekeningTujuan" type="text" inputmode="numeric" placeholder="1234567890">
+              </div>
+              <div class="form-row">
+                <label for="namaPenerima">Nama Penerima</label>
+                <input class="form-control" id="namaPenerima" type="text" placeholder="Nama penerima">
+              </div>
+              <div class="form-row">
+                <label for="nominalTransfer">Nominal Transfer</label>
+                <input class="form-control" id="nominalTransfer" type="number" min="10000" step="1000" placeholder="Minimal 10000">
+              </div>
+              <div class="form-row">
+                <label for="catatanTransfer">Catatan Transfer</label>
+                <textarea class="form-control" id="catatanTransfer" placeholder="Contoh: Pembayaran tugas kelompok"></textarea>
+              </div>
+
+              <button class="btn btn-soft" id="generateOtp" type="button">
+                <i data-lucide="key-round" class="icon"></i>
+                Buat OTP Simulasi
+              </button>
+
+              <div class="otp-box hidden" id="otpPanel">
+                <span class="form-note">Kode OTP edukasi ditampilkan agar alur keamanan mudah dipresentasikan.</span>
+                <strong class="otp-code" id="otpCode">000000</strong>
+                <div class="form-row">
+                  <label for="otpInput">Masukkan OTP</label>
+                  <input class="form-control" id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="6 digit OTP">
+                </div>
+              </div>
+
+              <button class="btn btn-primary" id="transferSubmit" type="submit">
+                <i data-lucide="send" class="icon"></i>
+                Konfirmasi Transfer
+              </button>
+            </form>
+          </article>
+
+          <aside class="stack">
+            <section class="balance-card">
+              <p class="label"><i data-lucide="wallet" class="icon"></i> Saldo Tersedia</p>
+              <h2 class="balance-amount" id="transferBalance" data-balance-value data-hidden="false">Rp 0</h2>
+              <p class="account-line">Rekening<br><span data-account-mask>8820 **** **** 4491</span></p>
+              <div class="balance-actions">
+                <button class="btn btn-icon" type="button" data-toggle-balance data-target="#transferBalance" aria-label="Sembunyikan saldo">
+                  <i data-lucide="eye-off" class="icon"></i>
+                </button>
+              </div>
+            </section>
+
+            <section class="signal-box">
+              <span class="badge"><i data-lucide="activity" class="icon"></i> Signal Processing</span>
+              <canvas class="signal-canvas" id="transferSignalCanvas" aria-label="Animasi gelombang sinyal transfer"></canvas>
+              <p class="muted">Gelombang ini mewakili proses pengiriman sinyal transaksi secara sederhana.</p>
+            </section>
+
+            <section class="receipt hidden" id="transferReceipt" aria-live="polite"></section>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi mobile">
+    <a data-nav="dashboard" href="dashboard.html"><i data-lucide="layout-dashboard" class="icon"></i><span>Home</span></a>
+    <a data-nav="saldo" href="saldo.html"><i data-lucide="wallet" class="icon"></i><span>Saldo</span></a>
+    <a data-nav="transfer" href="transfer.html"><i data-lucide="send" class="icon"></i><span>Kirim</span></a>
+    <a data-nav="aktivitas" href="aktivitas.html"><i data-lucide="history" class="icon"></i><span>Log</span></a>
+    <a data-nav="profil" href="profil.html"><i data-lucide="user" class="icon"></i><span>Profil</span></a>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD Promo - DigiBank Media</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/animation.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</head>
+<body class="app-page" data-page="admin-promo">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="admin-dashboard.html"><span class="brand-mark"><i data-lucide="shield" class="icon"></i></span><span><strong>DigiBank Admin</strong><span>Control Center</span></span></a>
+      <nav class="side-nav">
+        <a class="nav-link" data-admin-nav="admin-dashboard" href="admin-dashboard.html"><i data-lucide="layout-dashboard" class="icon"></i>Dashboard</a>
+        <a class="nav-link" data-admin-nav="admin-nasabah" href="admin-nasabah.html"><i data-lucide="users" class="icon"></i>Nasabah</a>
+        <a class="nav-link" data-admin-nav="admin-rekening" href="admin-rekening.html"><i data-lucide="wallet-cards" class="icon"></i>Rekening</a>
+        <a class="nav-link" data-admin-nav="admin-bank" href="admin-bank.html"><i data-lucide="landmark" class="icon"></i>Bank Tujuan</a>
+        <a class="nav-link" data-admin-nav="admin-transaksi" href="admin-transaksi.html"><i data-lucide="receipt-text" class="icon"></i>Transaksi</a>
+        <a class="nav-link" data-admin-nav="admin-promo" href="admin-promo.html"><i data-lucide="megaphone" class="icon"></i>Promo</a>
+      </nav>
+      <div class="sidebar-footer"><button class="btn btn-outline" type="button" data-logout><i data-lucide="log-out" class="icon"></i>Logout</button></div>
+    </aside>
+    <main class="content">
+      <div class="content-inner stack">
+        <header class="topbar">
+          <div><h1 class="page-title">CRUD Promo / Informasi Banking</h1><p>Promo aktif akan tampil sebagai banner/card promosi pada dashboard user.</p></div>
+          <button class="btn btn-primary" id="openPromoModal" type="button"><i data-lucide="plus" class="icon"></i>Tambah Promo</button>
+        </header>
+        <section class="panel pad">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>ID</th><th>Promo</th><th>Periode</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="promoTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="promoModal">
+    <div class="modal-card">
+      <div class="modal-header"><h2 id="promoModalTitle">Tambah Promo</h2><button class="btn btn-icon btn-outline" type="button" data-modal-close><i data-lucide="x" class="icon"></i></button></div>
+      <form class="form-grid" id="promoForm">
+        <input id="promoId" type="hidden">
+        <div class="form-row wide"><label for="promoTitle">Judul Promo</label><input class="form-control" id="promoTitle" type="text"></div>
+        <div class="form-row wide"><label for="promoDescription">Deskripsi Promo</label><textarea class="form-control" id="promoDescription"></textarea></div>
+        <div class="form-row"><label for="promoStart">Tanggal Mulai</label><input class="form-control" id="promoStart" type="date"></div>
+        <div class="form-row"><label for="promoEnd">Tanggal Selesai</label><input class="form-control" id="promoEnd" type="date"></div>
+        <div class="form-row wide"><label for="promoStatus">Status</label><select class="form-control" id="promoStatus"><option>Aktif</option><option>Nonaktif</option></select></div>
+        <button class="btn btn-primary wide" type="submit"><i data-lucide="save" class="icon"></i>Simpan Promo</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

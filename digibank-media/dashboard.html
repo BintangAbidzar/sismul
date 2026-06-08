@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - DigiBank Media</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/animation.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body class="app-page" data-page="dashboard">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html" aria-label="DigiBank Media">
+        <span class="brand-mark"><i data-lucide="landmark" class="icon"></i></span>
+        <span>
+          <strong>DigiBank Media</strong>
+          <span>Multimedia Fintech</span>
+        </span>
+      </a>
+      <nav class="side-nav" aria-label="Navigasi aplikasi">
+        <a class="nav-link" data-nav="dashboard" href="dashboard.html"><i data-lucide="layout-dashboard" class="icon"></i>Dashboard</a>
+        <a class="nav-link" data-nav="saldo" href="saldo.html"><i data-lucide="wallet" class="icon"></i>Saldo</a>
+        <a class="nav-link" data-nav="transfer" href="transfer.html"><i data-lucide="send" class="icon"></i>Transfer</a>
+        <a class="nav-link" data-nav="aktivitas" href="aktivitas.html"><i data-lucide="history" class="icon"></i>Activity</a>
+        <a class="nav-link" data-nav="profil" href="profil.html"><i data-lucide="user" class="icon"></i>Profile</a>
+        <a class="nav-link" data-nav="teknologi-media" href="teknologi-media.html"><i data-lucide="microscope" class="icon"></i>Technology</a>
+        <a class="nav-link" data-nav="guidebook" href="guidebook.html"><i data-lucide="book-open" class="icon"></i>Guidebook</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-outline" type="button" data-logout>
+          <i data-lucide="log-out" class="icon"></i>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="content-inner">
+        <header class="topbar">
+          <div>
+            <h1 class="page-title">Hello, <span data-user-name>Valued Member</span></h1>
+            <p>Manage your digital assets and multimedia insights.</p>
+          </div>
+          <div class="top-actions">
+            <a class="profile-chip" href="profil.html">
+              <span class="avatar" data-avatar></span>
+              <span data-user-username>demo</span>
+            </a>
+            <button class="btn btn-icon btn-outline" type="button" data-logout aria-label="Logout">
+              <i data-lucide="log-out" class="icon"></i>
+            </button>
+          </div>
+        </header>
+
+        <div class="dashboard-grid">
+          <div class="stack">
+            <section class="balance-card">
+              <p class="label"><i data-lucide="shield-check" class="icon"></i> Total Balance</p>
+              <h2 class="balance-amount" id="dashboardBalance" data-balance-value data-hidden="false">Rp 0</h2>
+              <p class="account-line">Account Number<br><span data-account-mask>8820 **** **** 4491</span></p>
+              <div class="balance-actions">
+                <button class="btn btn-icon" type="button" data-toggle-balance data-target="#dashboardBalance" aria-label="Sembunyikan saldo">
+                  <i data-lucide="eye-off" class="icon"></i>
+                </button>
+                <a class="btn btn-icon" href="saldo.html" aria-label="Detail saldo">
+                  <i data-lucide="bar-chart-3" class="icon"></i>
+                </a>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-title">
+                <h2>Quick Access</h2>
+              </div>
+              <div class="quick-grid">
+                <a class="quick-card" href="transfer.html">
+                  <span class="icon-box icon-blue"><i data-lucide="send" class="icon"></i></span>
+                  <span>Transfer</span>
+                </a>
+                <a class="quick-card" href="saldo.html">
+                  <span class="icon-box icon-green"><i data-lucide="wallet" class="icon"></i></span>
+                  <span>Saldo</span>
+                </a>
+                <a class="quick-card" href="aktivitas.html">
+                  <span class="icon-box icon-amber"><i data-lucide="receipt-text" class="icon"></i></span>
+                  <span>Activity</span>
+                </a>
+                <a class="quick-card" href="profil.html">
+                  <span class="icon-box icon-violet"><i data-lucide="user" class="icon"></i></span>
+                  <span>Profile</span>
+                </a>
+                <a class="quick-card" href="teknologi-media.html">
+                  <span class="icon-box icon-rose"><i data-lucide="cpu" class="icon"></i></span>
+                  <span>Tech</span>
+                </a>
+                <a class="quick-card" href="guidebook.html">
+                  <span class="icon-box icon-gray"><i data-lucide="book-open" class="icon"></i></span>
+                  <span>Guide</span>
+                </a>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-title">
+                <h2>Exclusive Offers</h2>
+                <a href="teknologi-media.html">See All</a>
+              </div>
+              <div class="offer-grid" id="userPromoGrid"></div>
+            </section>
+
+            <section class="promo-card">
+              <div class="promo-copy">
+                <span class="badge"><i data-lucide="radio" class="icon"></i> Multimedia Signal</span>
+                <h3>Transfer dibuat terasa hidup dengan audio, chart, dan animasi sinyal.</h3>
+                <p>Halaman teknologi media menampilkan bagaimana teks, gambar, audio, animasi, compression, dan signal processing diterapkan pada sistem.</p>
+                <a class="btn btn-primary" href="teknologi-media.html">
+                  <i data-lucide="sparkles" class="icon"></i>
+                  Explore
+                </a>
+              </div>
+              <div class="promo-media" aria-hidden="true"></div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <section class="panel pad">
+              <div class="section-title">
+                <h2>Overview</h2>
+              </div>
+              <div class="stats-grid single">
+                <div class="stat-card">
+                  <span>Total Transaksi</span>
+                  <strong data-dashboard-count>0</strong>
+                </div>
+                <div class="stat-card">
+                  <span>Transfer Keluar</span>
+                  <strong data-dashboard-out>0</strong>
+                </div>
+                <div class="stat-card">
+                  <span>Transfer Masuk</span>
+                  <strong data-dashboard-in>0</strong>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel pad">
+              <div class="section-title">
+                <h2>Balance Flow</h2>
+              </div>
+              <div class="chart-box">
+                <canvas id="dashboardChart" aria-label="Grafik ringkas transaksi" role="img"></canvas>
+              </div>
+            </section>
+
+            <section class="panel pad">
+              <div class="section-title">
+                <h2>Recent Activity</h2>
+                <a href="aktivitas.html">All</a>
+              </div>
+              <div class="transaction-list" id="recentTransactions"></div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi mobile">
+    <a data-nav="dashboard" href="dashboard.html"><i data-lucide="layout-dashboard" class="icon"></i><span>Home</span></a>
+    <a data-nav="saldo" href="saldo.html"><i data-lucide="wallet" class="icon"></i><span>Saldo</span></a>
+    <a data-nav="transfer" href="transfer.html"><i data-lucide="send" class="icon"></i><span>Kirim</span></a>
+    <a data-nav="aktivitas" href="aktivitas.html"><i data-lucide="history" class="icon"></i><span>Log</span></a>
+    <a data-nav="profil" href="profil.html"><i data-lucide="user" class="icon"></i><span>Profil</span></a>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - DigiBank Media</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/animation.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</head>
+<body class="app-page" data-page="admin-dashboard">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="admin-dashboard.html">
+        <span class="brand-mark"><i data-lucide="shield" class="icon"></i></span>
+        <span><strong>DigiBank Admin</strong><span>Control Center</span></span>
+      </a>
+      <nav class="side-nav">
+        <a class="nav-link" data-admin-nav="admin-dashboard" href="admin-dashboard.html"><i data-lucide="layout-dashboard" class="icon"></i>Dashboard</a>
+        <a class="nav-link" data-admin-nav="admin-nasabah" href="admin-nasabah.html"><i data-lucide="users" class="icon"></i>Nasabah</a>
+        <a class="nav-link" data-admin-nav="admin-rekening" href="admin-rekening.html"><i data-lucide="wallet-cards" class="icon"></i>Rekening</a>
+        <a class="nav-link" data-admin-nav="admin-bank" href="admin-bank.html"><i data-lucide="landmark" class="icon"></i>Bank Tujuan</a>
+        <a class="nav-link" data-admin-nav="admin-transaksi" href="admin-transaksi.html"><i data-lucide="receipt-text" class="icon"></i>Transaksi</a>
+        <a class="nav-link" data-admin-nav="admin-promo" href="admin-promo.html"><i data-lucide="megaphone" class="icon"></i>Promo</a>
+        <a class="nav-link" href="dashboard.html"><i data-lucide="monitor-smartphone" class="icon"></i>Mode User</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-outline" type="button" data-logout><i data-lucide="log-out" class="icon"></i>Logout</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="content-inner stack">
+        <header class="topbar">
+          <div>
+            <h1 class="page-title">Hello, <span data-admin-name>Admin</span></h1>
+            <p>Kelola data nasabah, rekening, bank tujuan, transaksi, dan promo DigiBank Media.</p>
+          </div>
+          <div class="top-actions">
+            <a class="btn btn-outline" href="guidebook.html"><i data-lucide="book-open" class="icon"></i>Guidebook</a>
+            <button class="btn btn-icon btn-outline" type="button" data-logout aria-label="Logout"><i data-lucide="log-out" class="icon"></i></button>
+          </div>
+        </header>
+
+        <section class="stats-grid">
+          <article class="stat-card"><span>Total Nasabah</span><strong class="admin-counter" id="totalNasabah">0</strong></article>
+          <article class="stat-card"><span>Total Rekening</span><strong class="admin-counter" id="totalRekening">0</strong></article>
+          <article class="stat-card"><span>Total Transaksi</span><strong class="admin-counter" id="totalTransaksi">0</strong></article>
+          <article class="stat-card"><span>Total Saldo Rekening</span><strong class="admin-counter" data-currency="true" id="totalSaldo">Rp 0</strong></article>
+          <article class="stat-card"><span>Total Bank Tujuan</span><strong class="admin-counter" id="totalBank">0</strong></article>
+          <article class="stat-card"><span>Promo Aktif</span><strong class="admin-counter" id="totalPromo">0</strong></article>
+        </section>
+
+        <section class="admin-shortcuts">
+          <a class="admin-shortcut" href="admin-nasabah.html"><span class="icon-box icon-blue"><i data-lucide="users" class="icon"></i></span><strong>Kelola Nasabah</strong></a>
+          <a class="admin-shortcut" href="admin-rekening.html"><span class="icon-box icon-green"><i data-lucide="wallet-cards" class="icon"></i></span><strong>Kelola Rekening</strong></a>
+          <a class="admin-shortcut" href="admin-bank.html"><span class="icon-box icon-amber"><i data-lucide="landmark" class="icon"></i></span><strong>Kelola Bank</strong></a>
+          <a class="admin-shortcut" href="admin-transaksi.html"><span class="icon-box icon-violet"><i data-lucide="receipt-text" class="icon"></i></span><strong>Kelola Transaksi</strong></a>
+          <a class="admin-shortcut" href="admin-promo.html"><span class="icon-box icon-rose"><i data-lucide="megaphone" class="icon"></i></span><strong>Kelola Promo</strong></a>
+        </section>
+
+        <section class="two-col">
+          <article class="panel pad">
+            <div class="section-title"><h2>Grafik Statistik Transaksi</h2></div>
+            <div class="chart-box"><canvas id="adminTransactionChart" aria-label="Grafik transaksi admin"></canvas></div>
+          </article>
+          <article class="panel pad">
+            <div class="section-title"><h2>Transaksi Terbaru</h2><a href="admin-transaksi.html">Kelola</a></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>ID</th><th>Waktu</th><th>Jenis</th><th>Pihak</th><th>Bank</th><th>Rekening</th><th>Nominal</th><th>Status</th><th>Catatan</th></tr></thead>
+                <tbody id="adminRecentTransactions"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

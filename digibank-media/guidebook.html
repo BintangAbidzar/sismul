@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guidebook - DigiBank Media</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/animation.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body class="app-page" data-page="guidebook">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html" aria-label="DigiBank Media">
+        <span class="brand-mark"><i data-lucide="landmark" class="icon"></i></span>
+        <span>
+          <strong>DigiBank Media</strong>
+          <span>Multimedia Fintech</span>
+        </span>
+      </a>
+      <nav class="side-nav" aria-label="Navigasi aplikasi">
+        <a class="nav-link" data-nav="dashboard" href="dashboard.html"><i data-lucide="layout-dashboard" class="icon"></i>Dashboard</a>
+        <a class="nav-link" data-nav="saldo" href="saldo.html"><i data-lucide="wallet" class="icon"></i>Saldo</a>
+        <a class="nav-link" data-nav="transfer" href="transfer.html"><i data-lucide="send" class="icon"></i>Transfer</a>
+        <a class="nav-link" data-nav="aktivitas" href="aktivitas.html"><i data-lucide="history" class="icon"></i>Activity</a>
+        <a class="nav-link" data-nav="profil" href="profil.html"><i data-lucide="user" class="icon"></i>Profile</a>
+        <a class="nav-link" data-nav="teknologi-media" href="teknologi-media.html"><i data-lucide="microscope" class="icon"></i>Technology</a>
+        <a class="nav-link" data-nav="guidebook" href="guidebook.html"><i data-lucide="book-open" class="icon"></i>Guidebook</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-outline" type="button" data-logout>
+          <i data-lucide="log-out" class="icon"></i>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="content-inner stack">
+        <header class="topbar">
+          <div>
+            <h1 class="page-title">Guidebook DigiBank Media</h1>
+            <p>Panduan penggunaan sistem simulasi transaksi perbankan digital.</p>
+          </div>
+          <div class="top-actions no-print">
+            <button class="btn btn-primary" id="printGuidebook" type="button">
+              <i data-lucide="printer" class="icon"></i>
+              Cetak / Simpan PDF
+            </button>
+          </div>
+        </header>
+
+        <article class="guide-content">
+          <h2>Deskripsi Sistem</h2>
+          <p>
+            DigiBank Media adalah website simulasi transaksi perbankan digital berbasis web untuk tugas Sistem Multimedia.
+            Sistem berjalan tanpa database dan menyimpan data user, saldo, session, transaksi, serta foto profil hasil kompresi menggunakan LocalStorage.
+          </p>
+
+          <h2>Cara Register</h2>
+          <ol>
+            <li>Buka halaman Register dari landing page.</li>
+            <li>Isi nama lengkap, email, username, password, dan konfirmasi password.</li>
+            <li>Pastikan password minimal 8 karakter dan semua input terisi.</li>
+            <li>Setelah berhasil, sistem menampilkan notifikasi lalu mengarahkan ke halaman login.</li>
+          </ol>
+
+          <h2>Cara Login</h2>
+          <ol>
+            <li>Buka halaman Login.</li>
+            <li>Masukkan username dan password.</li>
+            <li>Gunakan akun demo: username demo dan password demo12345.</li>
+            <li>Setelah berhasil, audio login diputar dan user masuk ke dashboard user.</li>
+          </ol>
+
+          <h2>Cara Login Sebagai Admin</h2>
+          <ol>
+            <li>Buka halaman Login.</li>
+            <li>Masukkan username admin dan password admin12345.</li>
+            <li>Sistem membaca role admin dari LocalStorage dan mengarahkan ke admin-dashboard.html.</li>
+            <li>Admin dapat mengelola data nasabah, rekening, bank tujuan, transaksi, dan promo.</li>
+          </ol>
+
+          <h2>Cara Menggunakan Fitur CRUD Admin</h2>
+          <ol>
+            <li>Login sebagai admin.</li>
+            <li>Buka shortcut CRUD dari dashboard admin atau sidebar admin.</li>
+            <li>Klik tombol tambah untuk membuka modal input data.</li>
+            <li>Gunakan tombol edit untuk mengubah data dan tombol hapus untuk menghapus data dengan konfirmasi.</li>
+            <li>Data tersimpan di LocalStorage sehingga langsung terhubung ke halaman user.</li>
+          </ol>
+
+          <h2>Cara Menambah Nasabah</h2>
+          <ol>
+            <li>Buka menu Nasabah pada admin.</li>
+            <li>Klik Tambah Nasabah.</li>
+            <li>Isi nama, email, username, password, nomor rekening, dan status akun.</li>
+            <li>Sistem menyimpan data ke digibank_users dan membuat rekening terkait di digibank_accounts.</li>
+          </ol>
+
+          <h2>Cara Menambah Rekening</h2>
+          <ol>
+            <li>Buka menu Rekening pada admin.</li>
+            <li>Klik Tambah Rekening.</li>
+            <li>Isi nomor rekening unik, pemilik, jenis rekening, saldo, dan status.</li>
+            <li>Jika saldo rekening diubah, saldo user terkait ikut diperbarui.</li>
+          </ol>
+
+          <h2>Cara Mengelola Bank Tujuan</h2>
+          <ol>
+            <li>Buka menu Bank Tujuan.</li>
+            <li>Tambah atau edit nama bank, kode bank, logo teks, dan status.</li>
+            <li>Bank berstatus Aktif otomatis muncul pada select bank tujuan di halaman Transfer user.</li>
+          </ol>
+
+          <h2>Cara Mengelola Transaksi</h2>
+          <ol>
+            <li>Buka menu Transaksi.</li>
+            <li>Gunakan filter status, filter jenis transaksi, dan pencarian nama pengirim atau penerima.</li>
+            <li>Admin dapat menambah transaksi manual, mengedit status transaksi, menghapus transaksi, dan mencetak laporan.</li>
+          </ol>
+
+          <h2>Cara Mengelola Promo</h2>
+          <ol>
+            <li>Buka menu Promo.</li>
+            <li>Isi judul, deskripsi, tanggal mulai, tanggal selesai, dan status promo.</li>
+            <li>Promo berstatus Aktif tampil pada dashboard user sebagai card promosi.</li>
+          </ol>
+
+          <h2>Cara Cek Saldo</h2>
+          <ol>
+            <li>Buka menu Saldo dari sidebar, bottom navigation, atau quick access dashboard.</li>
+            <li>Lihat saldo rekening, nomor rekening yang dimasking, dan ringkasan transaksi.</li>
+            <li>Gunakan tombol mata untuk menyembunyikan atau menampilkan saldo.</li>
+            <li>Grafik menampilkan pemasukan, pengeluaran, dan saldo saat ini.</li>
+          </ol>
+
+          <h2>Cara Transfer</h2>
+          <ol>
+            <li>Buka menu Transfer.</li>
+            <li>Isi bank tujuan, nomor rekening, nama penerima, nominal, dan catatan.</li>
+            <li>Klik Buat OTP Simulasi, lalu masukkan kode OTP yang tampil.</li>
+            <li>Klik Konfirmasi Transfer. Jika valid, animasi proses transaksi berjalan, saldo rekening berkurang, dan transaksi tersimpan.</li>
+            <li>Bukti transaksi digital dapat dicetak menggunakan tombol Cetak.</li>
+          </ol>
+
+          <h2>Cara Melihat Aktivitas Transaksi</h2>
+          <ol>
+            <li>Buka menu Activity atau Aktivitas.</li>
+            <li>Gunakan filter Semua Transaksi, Transfer Keluar, atau Transfer Masuk.</li>
+            <li>Gunakan kolom pencarian untuk mencari transaksi berdasarkan nama penerima atau pengirim.</li>
+            <li>Lihat tanggal, jenis transaksi, bank, rekening masking, nominal, dan status.</li>
+          </ol>
+
+          <h2>Cara Upload dan Kompres Foto Profil</h2>
+          <ol>
+            <li>Buka menu Profile.</li>
+            <li>Pilih file gambar dari perangkat.</li>
+            <li>Sistem menampilkan preview gambar asli dan hasil kompresi.</li>
+            <li>Ukuran sebelum, ukuran sesudah, dan persentase pengurangan ditampilkan otomatis.</li>
+            <li>Foto hasil kompresi disimpan sebagai foto profil di LocalStorage.</li>
+          </ol>
+
+          <h2>Cara Membuka Halaman Teknologi Media</h2>
+          <ol>
+            <li>Buka menu Technology dari sidebar atau quick access dashboard.</li>
+            <li>Gunakan tombol demo audio untuk mendengar feedback suara.</li>
+            <li>Tekan Jalankan Gelombang untuk melihat visualisasi signal processing.</li>
+            <li>Baca setiap bagian untuk memahami unsur multimedia yang dipakai.</li>
+          </ol>
+
+          <h2>Unsur Multimedia</h2>
+          <ul>
+            <li>Teks: informasi saldo, transaksi, notifikasi, validasi, dan panduan sistem.</li>
+            <li>Gambar: logo, ikon menu, ilustrasi banking, foto profil, dan preview upload.</li>
+            <li>Audio: feedback login, transfer berhasil, transfer gagal, klik tombol, dan notifikasi.</li>
+            <li>Animasi: hover card, loading transfer, angka saldo, dan gelombang sinyal.</li>
+            <li>Grafik: visualisasi saldo, pemasukan, pengeluaran, dan aktivitas transaksi.</li>
+            <li>Interaktivitas: login, register, transfer, filter aktivitas, upload foto, kompresi gambar, demo audio, dan demo signal wave.</li>
+          </ul>
+
+          <h2>Teknik Multimedia</h2>
+          <ul>
+            <li>Compression: kompresi gambar profil menggunakan canvas JavaScript.</li>
+            <li>Security: session login, password masking, validasi password, OTP, proteksi halaman, dan masking nomor rekening.</li>
+            <li>Signal processing: visualisasi gelombang audio atau sinyal transaksi menggunakan canvas.</li>
+            <li>Audio processing: pemutaran audio berdasarkan event user seperti klik, login, dan transfer.</li>
+            <li>Media processing: pengolahan gambar profil, transaksi menjadi grafik, dan bukti transaksi digital.</li>
+            <li>Data visualization: Chart.js atau fallback canvas untuk membaca data transaksi secara visual.</li>
+          </ul>
+
+          <h2>Cara Kerja Audio Web Audio API</h2>
+          <p>
+            Audio dibuat langsung oleh JavaScript menggunakan AudioContext, OscillatorNode, dan GainNode.
+            Klik tombol memakai nada pendek 600Hz, login memakai nada naik 440Hz ke 660Hz, sukses memakai chime 523Hz, 659Hz, 784Hz,
+            sedangkan error memakai nada rendah 180Hz dan 140Hz.
+          </p>
+
+          <h2>Cara Kerja Animasi Multimedia</h2>
+          <p>
+            Animasi dibuat dengan CSS keyframes, transition, transform, opacity, dan requestAnimationFrame.
+            Sistem memiliki loading overlay login, reveal card dashboard, progress transfer, animasi saldo, fade-in transaksi, dan progress kompresi gambar.
+          </p>
+
+          <h2>Cara Kerja Compression Gambar</h2>
+          <p>
+            File gambar dibaca menggunakan FileReader, digambar ulang ke canvas dengan ukuran yang dibatasi,
+            lalu diekspor sebagai JPEG terkompresi. Sistem menampilkan preview asli, preview kompresi, ukuran file, dan persentase pengurangan.
+          </p>
+
+          <h2>Cara Kerja Signal Processing Visualization</h2>
+          <p>
+            Canvas menggambar wave line, equalizer bar, dan signal pulse menggunakan requestAnimationFrame.
+            Saat demo audio diputar, visualisasi bergerak untuk merepresentasikan sinyal suara secara sederhana.
+          </p>
+
+          <h2>Cetak Laporan dan Bukti Transaksi</h2>
+          <p>
+            Bukti transaksi user dan laporan transaksi admin menggunakan window.print().
+            Browser dapat menyimpan hasil cetak sebagai PDF melalui menu Print atau Save as PDF.
+          </p>
+
+          <h2>LocalStorage</h2>
+          <p>
+            Sistem menyimpan data pada key LocalStorage untuk user, session, transaksi, saldo, dan foto profil.
+            Saat pertama kali dibuka, sistem otomatis membuat akun demo dengan saldo Rp 5.000.000.
+          </p>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi mobile">
+    <a data-nav="dashboard" href="dashboard.html"><i data-lucide="layout-dashboard" class="icon"></i><span>Home</span></a>
+    <a data-nav="saldo" href="saldo.html"><i data-lucide="wallet" class="icon"></i><span>Saldo</span></a>
+    <a data-nav="transfer" href="transfer.html"><i data-lucide="send" class="icon"></i><span>Kirim</span></a>
+    <a data-nav="aktivitas" href="aktivitas.html"><i data-lucide="history" class="icon"></i><span>Log</span></a>
+    <a data-nav="profil" href="profil.html"><i data-lucide="user" class="icon"></i><span>Profil</span></a>
+  </nav>
+</body>
+</html>

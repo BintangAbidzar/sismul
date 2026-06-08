@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil - DigiBank Media</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/animation.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body class="app-page" data-page="profil">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html" aria-label="DigiBank Media">
+        <span class="brand-mark"><i data-lucide="landmark" class="icon"></i></span>
+        <span>
+          <strong>DigiBank Media</strong>
+          <span>Multimedia Fintech</span>
+        </span>
+      </a>
+      <nav class="side-nav" aria-label="Navigasi aplikasi">
+        <a class="nav-link" data-nav="dashboard" href="dashboard.html"><i data-lucide="layout-dashboard" class="icon"></i>Dashboard</a>
+        <a class="nav-link" data-nav="saldo" href="saldo.html"><i data-lucide="wallet" class="icon"></i>Saldo</a>
+        <a class="nav-link" data-nav="transfer" href="transfer.html"><i data-lucide="send" class="icon"></i>Transfer</a>
+        <a class="nav-link" data-nav="aktivitas" href="aktivitas.html"><i data-lucide="history" class="icon"></i>Activity</a>
+        <a class="nav-link" data-nav="profil" href="profil.html"><i data-lucide="user" class="icon"></i>Profile</a>
+        <a class="nav-link" data-nav="teknologi-media" href="teknologi-media.html"><i data-lucide="microscope" class="icon"></i>Technology</a>
+        <a class="nav-link" data-nav="guidebook" href="guidebook.html"><i data-lucide="book-open" class="icon"></i>Guidebook</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-outline" type="button" data-logout>
+          <i data-lucide="log-out" class="icon"></i>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="content-inner stack">
+        <header class="topbar">
+          <div>
+            <h1 class="page-title">Profil User</h1>
+            <p>Data user, rekening simulasi, dan kompresi foto profil berbasis canvas.</p>
+          </div>
+          <div class="top-actions">
+            <button class="btn btn-outline" type="button" data-logout>
+              <i data-lucide="log-out" class="icon"></i>
+              Logout
+            </button>
+          </div>
+        </header>
+
+        <section class="profile-grid">
+          <article class="panel pad profile-card">
+            <div class="profile-photo" id="profilePhoto" data-avatar></div>
+            <div>
+              <h2 data-profile-name>Demo Valued Member</h2>
+              <p class="muted" data-profile-email>demo@digibankmedia.test</p>
+            </div>
+            <div class="detail-list">
+              <div class="detail-item">
+                <span>Username</span>
+                <strong data-profile-username>demo</strong>
+              </div>
+              <div class="detail-item">
+                <span>Nomor Rekening</span>
+                <strong data-profile-account>8820 **** **** 4491</strong>
+              </div>
+              <div class="detail-item">
+                <span>Saldo</span>
+                <strong data-balance-value>Rp 0</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel pad">
+            <div class="section-title">
+              <h2>Kompresi Gambar Profil</h2>
+              <span class="badge"><i data-lucide="image-up" class="icon"></i> Canvas</span>
+            </div>
+            <p class="muted">
+              Fitur ini merupakan contoh penerapan image compression pada sistem multimedia.
+              Gambar asli dibaca dari file, diproses ulang di canvas, lalu hasil kompresi disimpan ke LocalStorage.
+            </p>
+            <div class="form-stack">
+              <div class="form-row">
+                <label for="profileUpload">Upload Foto Profil</label>
+                <input class="form-control" id="profileUpload" type="file" accept="image/*">
+              </div>
+              <div class="form-row">
+                <label>Progress Kompresi</label>
+                <div class="compression-progress" aria-label="Progress kompresi gambar">
+                  <span id="compressionProgress"></span>
+                </div>
+              </div>
+              <div class="preview-grid">
+                <div class="preview-box">
+                  <strong>Preview Gambar Asli</strong>
+                  <div class="preview-frame" id="originalPreview">
+                    <span class="muted">Belum ada gambar</span>
+                  </div>
+                  <span class="form-note">Ukuran awal: <strong id="originalSize">0 KB</strong></span>
+                </div>
+                <div class="preview-box">
+                  <strong>Preview Hasil Kompresi</strong>
+                  <div class="preview-frame" id="compressedPreview">
+                    <span class="muted">Belum ada gambar</span>
+                  </div>
+                  <span class="form-note">Ukuran kompresi: <strong id="compressedSize">0 KB</strong></span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <span>Persentase Pengurangan Ukuran File</span>
+                <strong id="compressionPercent">0%</strong>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi mobile">
+    <a data-nav="dashboard" href="dashboard.html"><i data-lucide="layout-dashboard" class="icon"></i><span>Home</span></a>
+    <a data-nav="saldo" href="saldo.html"><i data-lucide="wallet" class="icon"></i><span>Saldo</span></a>
+    <a data-nav="transfer" href="transfer.html"><i data-lucide="send" class="icon"></i><span>Kirim</span></a>
+    <a data-nav="aktivitas" href="aktivitas.html"><i data-lucide="history" class="icon"></i><span>Log</span></a>
+    <a data-nav="profil" href="profil.html"><i data-lucide="user" class="icon"></i><span>Profil</span></a>
+  </nav>
+</body>
+</html>

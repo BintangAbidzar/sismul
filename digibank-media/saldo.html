@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cek Saldo - DigiBank Media</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/animation.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body class="app-page" data-page="saldo">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html" aria-label="DigiBank Media">
+        <span class="brand-mark"><i data-lucide="landmark" class="icon"></i></span>
+        <span>
+          <strong>DigiBank Media</strong>
+          <span>Multimedia Fintech</span>
+        </span>
+      </a>
+      <nav class="side-nav" aria-label="Navigasi aplikasi">
+        <a class="nav-link" data-nav="dashboard" href="dashboard.html"><i data-lucide="layout-dashboard" class="icon"></i>Dashboard</a>
+        <a class="nav-link" data-nav="saldo" href="saldo.html"><i data-lucide="wallet" class="icon"></i>Saldo</a>
+        <a class="nav-link" data-nav="transfer" href="transfer.html"><i data-lucide="send" class="icon"></i>Transfer</a>
+        <a class="nav-link" data-nav="aktivitas" href="aktivitas.html"><i data-lucide="history" class="icon"></i>Activity</a>
+        <a class="nav-link" data-nav="profil" href="profil.html"><i data-lucide="user" class="icon"></i>Profile</a>
+        <a class="nav-link" data-nav="teknologi-media" href="teknologi-media.html"><i data-lucide="microscope" class="icon"></i>Technology</a>
+        <a class="nav-link" data-nav="guidebook" href="guidebook.html"><i data-lucide="book-open" class="icon"></i>Guidebook</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-outline" type="button" data-logout>
+          <i data-lucide="log-out" class="icon"></i>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="content-inner stack">
+        <header class="topbar">
+          <div>
+            <h1 class="page-title">Cek Saldo</h1>
+            <p>Ringkasan dana dan visualisasi transaksi akun DigiBank Media.</p>
+          </div>
+          <div class="top-actions">
+            <a class="profile-chip" href="profil.html">
+              <span class="avatar" data-avatar></span>
+              <span data-user-username>demo</span>
+            </a>
+          </div>
+        </header>
+
+        <section class="balance-card">
+          <p class="label"><i data-lucide="wallet-cards" class="icon"></i> Saldo Rekening</p>
+          <h2 class="balance-amount" id="animatedBalance" data-balance-value data-hidden="false">Rp 0</h2>
+          <p class="account-line">Nomor Rekening<br><span data-account-mask>8820 **** **** 4491</span></p>
+          <div class="balance-actions">
+            <button class="btn btn-icon" type="button" data-toggle-balance data-target="#animatedBalance" aria-label="Sembunyikan saldo">
+              <i data-lucide="eye-off" class="icon"></i>
+            </button>
+            <a class="btn btn-icon" href="transfer.html" aria-label="Transfer">
+              <i data-lucide="send" class="icon"></i>
+            </a>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <span>Saldo Saat Ini</span>
+            <strong data-summary-balance>Rp 0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Total Transfer Keluar</span>
+            <strong data-summary-out>Rp 0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Total Transfer Masuk</span>
+            <strong data-summary-in>Rp 0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Jumlah Transaksi</span>
+            <strong data-summary-count>0</strong>
+          </article>
+        </section>
+
+        <section class="two-col">
+          <article class="panel pad">
+            <div class="section-title">
+              <h2>Grafik Pemasukan dan Pengeluaran</h2>
+            </div>
+            <div class="chart-box">
+              <canvas id="saldoChart" aria-label="Grafik pemasukan pengeluaran dan saldo" role="img"></canvas>
+            </div>
+          </article>
+          <article class="panel pad">
+            <span class="badge"><i data-lucide="bar-chart-3" class="icon"></i> Data Visualization</span>
+            <h2>Visualisasi data saldo</h2>
+            <p class="muted">
+              Grafik ini mengubah data transaksi LocalStorage menjadi representasi visual agar pemasukan,
+              pengeluaran, dan saldo saat ini lebih mudah dianalisis saat presentasi Sistem Multimedia.
+            </p>
+            <a class="btn btn-primary" href="aktivitas.html">
+              <i data-lucide="history" class="icon"></i>
+              Lihat Aktivitas
+            </a>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi mobile">
+    <a data-nav="dashboard" href="dashboard.html"><i data-lucide="layout-dashboard" class="icon"></i><span>Home</span></a>
+    <a data-nav="saldo" href="saldo.html"><i data-lucide="wallet" class="icon"></i><span>Saldo</span></a>
+    <a data-nav="transfer" href="transfer.html"><i data-lucide="send" class="icon"></i><span>Kirim</span></a>
+    <a data-nav="aktivitas" href="aktivitas.html"><i data-lucide="history" class="icon"></i><span>Log</span></a>
+    <a data-nav="profil" href="profil.html"><i data-lucide="user" class="icon"></i><span>Profil</span></a>
+  </nav>
+</body>
+</html>
